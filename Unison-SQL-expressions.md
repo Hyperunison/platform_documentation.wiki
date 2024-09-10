@@ -63,14 +63,14 @@ group by patient
 
 
 ## FAQ and tricks:
-### Why can't I use a plain table name in JOINs or data extraction rules?
+### ❓ Why can't I use a plain table name in JOINs or data extraction rules?
 For example, let's review the situation with conditions. User may write UQL (Unison query language) query to select participants with 2 diagnoses: first and second
 
 Unison platform will generate 2 JOINs of tables with diagnoses in this case. And Unison will generate 2 uniq aliases in each join and replace $table with alias in each case. 
 
 The same situation with $table1 and $table2 and other entities. User may query patients with 2 different measurements, so they should have unique aliases
 
-### How to use complex expressions?
+### ❓ How to use complex expressions?
 Users may write any complex UQL expression using any column of the table ($table) in SQL syntax used in Biobank’s database engine. 
 
 In examples below examples for PostgreSQL are shown:
@@ -79,7 +79,7 @@ In examples below examples for PostgreSQL are shown:
 * Year/Month/day extraction: `(EXTRACT (‘month’ FROM $table.date_field::date))::int`
 
 
-### How to convert string identifiers to int?
+### ❓ How to convert string identifiers to int?
 You can use the default translator from string to integer at the Unison platform. Translator is available at the Data Extraction Rule definitions section. This transformation works with unique strings and converts them to unique numeric values.
 
 Manually this task may be solved by using sorting all string IDs and enumerating them. To do this we should create a lookup table to translate each string ID to int ID. After this we should join the lookup table and translate string to int.
@@ -97,7 +97,7 @@ ON expression: `$table1.uuid = $table2.uuid`
 In data extraction rule we should choose created join in “table joined” field and use SQL expression $table.id_int
 
 
-## How to generate what sequential numbering
+### ❓ How to generate what sequential numbering
 > [!IMPORTANT]
 > This example based on tutorial Allergy dataset. You can add to your account and look at all the code directly at the Unison Platform. Example for location_id field from 2 tables: allergies.patients and allergies.organizations with linked table location.id
 
@@ -127,7 +127,7 @@ After we should use this query in 3 joins:
 * To generate location.id by data from organisations
 
 
-### How to unpivot list of columns, for example: diag1, diag2, diag3, …, diag20
+### ❓ How to unpivot list of columns, for example: diag1, diag2, diag3, …, diag20
 Sometimes in databases diagnoses, analyses or other entities may be presented not as rows, but as columns. But as OMOP requires storing them as rows, we should convert the table. In the example above we should convert one row with 20 diagnoses to 20 rows. To do this we should create another temporary table with 20 rows and join it. So we will multiply each row in the source table to 20 rows. After this we should create another column with content from first, second, third and so on column in first, second, third and so on rows accordingly. Lets do it!
 
 Let's assume a table with 20 diagnose columns is called hes_apc. 
