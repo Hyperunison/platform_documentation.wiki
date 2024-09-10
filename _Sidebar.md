@@ -8,7 +8,7 @@
    * How to connect your biobank
    * API & SDK
 * Tutorials
-   * SQL expression examples
+   * [SQL expression examples](https://github.com/Hyperunison/platform_documentation/wiki/Unison-SQL-expressions)
    * UQL examples
    * Invert dependencies
    * CTE creation and usage
