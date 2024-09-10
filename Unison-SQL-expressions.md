@@ -1,6 +1,6 @@
-## How to write Unison-SQL scripts
+# How to write Unison-SQL scripts
 
-### Examples for SQL JOINS
+## Examples for SQL JOINS
 To write SQL join between two tables you need to select tables that you want to join. Access to left and right tables is provided through variables $table1 и $table2. Use it to get access to the table and select concrete fields of these tables. By default Unison platform uses only INNER JOIN.
 
 _Simple example of JOIN_
