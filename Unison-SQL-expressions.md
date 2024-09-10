@@ -97,48 +97,50 @@ ON expression: `$table1.uuid = $table2.uuid`
 In data extraction rule we should choose created join in “table joined” field and use SQL expression $table.id_int
 
 
-How to generate what?
-❗This example based on tutorial Allergy dataset. You can add to your account and look at all the code directly at the Unison Platform. 
-
-location_id field from 2 tables: allergies.patients and allergies.organizations with linked table location.id
-
+## How to generate what sequential numbering
+> [!IMPORTANT]
+> This example based on tutorial Allergy dataset. You can add to your account and look at all the code directly at the Unison Platform. Example for location_id field from 2 tables: allergies.patients and allergies.organizations with linked table location.id
 
 This example looks like the previous one with one exception: we should enumerate the results of 2 source tables: organisation and patients.
 
 To make end-to-end enumeration, we should UNION 2 sources tables and generate enumeration for the result. After this we will use result with enumeration as lookup table to translate patient.id or organization.id to location.id
 
 As patient.id and organization.id may intersect, let's add additional field to distinguish them:
+```
 (
    select row_number() over (order by id, type) as id_int, type, id from (
        select id, ‘persons’ as type from allergies.patients
        union select id, ‘org’ from allergies.organizations
    ) as tmp
 )
-
+```
 
 Result of this query: 3-columns table: 
-end-to-end enumeration
-type (persons or organisations)
-ID (persons or organisations)
+* end-to-end enumeration
+* type (persons or organisations)
+* ID (persons or organisations)
 
 After we should use this query in 3 joins:
-To translate patient.id to location_id
-To translate organization.id to location_id
-To generate location.id by data from patients
-To generate location.id by data from organisations
+* To translate patient.id to location_id
+* To translate organization.id to location_id
+* To generate location.id by data from patients
+* To generate location.id by data from organisations
 
 
-How to unpivot list of columns, for example: diag1, diag2, diag3, …, diag20
+### How to unpivot list of columns, for example: diag1, diag2, diag3, …, diag20
 Sometimes in databases diagnoses, analyses or other entities may be presented not as rows, but as columns. But as OMOP requires storing them as rows, we should convert the table. In the example above we should convert one row with 20 diagnoses to 20 rows. To do this we should create another temporary table with 20 rows and join it. So we will multiply each row in the source table to 20 rows. After this we should create another column with content from first, second, third and so on column in first, second, third and so on rows accordingly. Lets do it!
+
 Let's assume a table with 20 diagnose columns is called hes_apc. 
+
 Create a join. In PostgreSQL we may use the function generate_series(1, 20) to generate a table with 1 column and 20 rows. So:
-Name = diagnoses_in_rows
-$table1 = hes_apc
-$table2 = (generate_series(1, 20) as diag_num)
-On = true
+Name = `diagnoses_in_rows`
+`$table1 = hes_apc`
+`$table2 = (generate_series(1, 20) as diag_num)`
+`On = true`
+
 Create extraction rule for condition_occurrence.condition_concept_id:
-Table joined=diagnoses_in_rows
-SQL expression = (ARRAY[$table1.diag1, $table1.diag2, $table1.diag3, …, $table1.diag20])[$table2.diag_num]
+Table joined=`diagnoses_in_rows`
+SQL expression = `(ARRAY[$table1.diag1, $table1.diag2, $table1.diag3, …, $table1.diag20])[$table2.diag_num]`
 
 In this case we create an array with all 20 diagnoses, and then take N’s element from the array. So:
 Each source rows will be multiplied by 20 times, as we joined in with a table with 20 rows without any condition
