@@ -1,4 +1,3 @@
-## Menu
 * Onboarding guide
    * Platform overview
    * Register accounts
