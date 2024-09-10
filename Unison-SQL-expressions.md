@@ -31,29 +31,27 @@ Advanced example of Data Extraction Rule
     END
 )
 ```
-PostgreSQL only
+_PostgreSQL only_
 
-Constant extraction example
+### Constant extraction example
 If you want to use string constant, write it in single quotes, like ‘ETH’. For number constant or null, write number without quotes or null
-
+```
 'ETH'
+```
 
-
-Table data 
-
-Data type transformation example
-
+### Data type transformation example
+```
 $table.birthdate::timestamp
-PostgreSQL only
+```
+_PostgreSQL only_
 
 
-
-
-Examples for CTE
+## Examples for CTE
 By writing CTE you can use full functionality of SQL to select data and create intermediate tables for any transformation goals. Be careful if you use this CTE with JOINS and then with Data Extraction Rules: Unison does not store this table at the database. It is just a virtual table that will be created every time you try to query data.  
 
 
 Simple example of CTE
+```
 select
    row_number() over() as id_int,
    tt.patient,
@@ -61,42 +59,40 @@ select
    max(tt.started_at::date) as observation_period_end_date
 from allergies.encounters tt
 group by patient
+```
 
 
-
-
-
-FAQ and tricks:
-Why can't I use a plain table name in JOINs or data extraction rules?
+## FAQ and tricks:
+### Why can't I use a plain table name in JOINs or data extraction rules?
 For example, let's review the situation with conditions. User may write UQL (Unison query language) query to select participants with 2 diagnoses: first and second
 
 Unison platform will generate 2 JOINs of tables with diagnoses in this case. And Unison will generate 2 uniq aliases in each join and replace $table with alias in each case. 
 
 The same situation with $table1 and $table2 and other entities. User may query patients with 2 different measurements, so they should have unique aliases
 
-How to use complex expressions?
+### How to use complex expressions?
 Users may write any complex UQL expression using any column of the table ($table) in SQL syntax used in Biobank’s database engine. 
 
 In examples below examples for PostgreSQL are shown:
-Concatenation: $table.name || $table2.description
-Type casting: $table1.date::date
-Year/Month/day extraction: (EXTRACT (‘month’ FROM $table.date_field::date))::int
+* Concatenation: `$table.name || $table2.description`
+* Type casting: `$table1.date::date`
+* Year/Month/day extraction: `(EXTRACT (‘month’ FROM $table.date_field::date))::int`
 
 
-How to convert string identifiers to int?
+### How to convert string identifiers to int?
 You can use the default translator from string to integer at the Unison platform. Translator is available at the Data Extraction Rule definitions section. This transformation works with unique strings and converts them to unique numeric values.
 
 Manually this task may be solved by using sorting all string IDs and enumerating them. To do this we should create a lookup table to translate each string ID to int ID. After this we should join the lookup table and translate string to int.
 
-Example: let's assume we have table persons with a string ID field named UUID varchar(64). To create lookup table we should write SQL (example with PostgreSQL) 
+Example: let's assume we have table persons with a string ID field named UUID `varchar(64)`. To create lookup table we should write SQL (example with PostgreSQL) 
 
-SELECT row_number() over (order by uuid) as id_int, uuid from persons
+`SELECT row_number() over (order by uuid) as id_int, uuid from persons`
 This query will return a 2-columns table: uuid and id_int. So it’s actually lookup table
 
 To join in we should create JOIN with these settings:
-$table1 = persons
-$table2 = (SELECT row_number() over (order by uuid) as id_int, uuid from persons)
-ON expression: $table1.uuid = $table2.uuid
+`$table1 = persons`
+`$table2 = (SELECT row_number() over (order by uuid) as id_int, uuid from persons)`
+ON expression: `$table1.uuid = $table2.uuid`
 
 In data extraction rule we should choose created join in “table joined” field and use SQL expression $table.id_int
 
