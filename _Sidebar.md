@@ -1,6 +1,7 @@
 * Onboarding guide
    * Platform overview
    * Register accounts
+   * How to connect database to Unison
    * Add example biobank
    * Add training biobank
    * Harmonisation process
