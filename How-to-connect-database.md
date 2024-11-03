@@ -16,11 +16,11 @@ This document contain step by step instruction on how to connect your DB to the 
 1. Click on three dots button and then "copy token" 
 
 ## Download runner to working environment
-- Click on "how to install button"
+1. Click on "how to install button"  
 ... will be opened github repository
-- Click on "code" button and download .zip
-- Upload runner to environment with an access to database
-- Extract .zip
+1. Click on "code" button and download .zip
+1. Upload runner to environment with an access to database
+1. Extract .zip
 
 ### requirements to environment
 - Docker version 24+
