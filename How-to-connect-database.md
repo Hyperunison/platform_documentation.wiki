@@ -1,16 +1,18 @@
-# Document ovcerview
+# Document overview
 This document contain step by step instruction on how to connect your DB to the unison platform and start working. Follow it and message us with slack if any questions. [Click here](https://join.slack.com/t/unisoncommunity/shared_invite/zt-2p75t4fhc-Kiksdz2sf19zjYi_JVHzNg) to join unison slack community. 
+
 # Instruction
 ## Create data repository
-- Go to the converter
-- Click on "ADD EXISTING REPOSITORY"
+- Go to the converter section from main menu
+- Click on "ADD EXISTING REPOSITORY" button on the right top corner of the screen
+_...system will open repository creation screen_
 - Insert name of the repository 
 - Insert 6 symbol unique code 
 - Click create
-...system will open "data repositories" page with the list of repositories. 
+_...system will open "data repositories" page with the list of repositories. 
 - Click on RUNNERS button
 - Click on "ADD RUNENR"
-...system will create runner
+_...system will create runner
 - Click on three dots button and then "copy token" 
 
 ## Download runner
