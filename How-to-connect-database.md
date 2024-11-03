@@ -1,6 +1,26 @@
-- Create data repository
-![test screen](https://drive.google.com/file/d/1OijyGuj-37HK4ajUSTsXz2LWyTxvieRJ/view?usp=sharing)
-- 
-- Download runner
+##Create data repository
+- Go to the converter
+- Click on "ADD EXISTING REPOSITORY"
+- Insert name of the repository 
+- Insert 6 symbol unique code 
+- Click create
+...system will open "data repositories" page with the list of repositories. 
+- Click on RUNNERS button
+- Click on "ADD RUNENR"
+...system will create runner
+- Click on three dots button and then "copy token" 
+
+## Download runner
+- Click on "how to install button"
+... will be opened github repository
+- Click on "code" button and download .zip
+- Upload runner to environment with an access to database
+
+### requirements to environment:
+- Docker version 24+
+- Network access to app.hyperuniosn.com
+- Network access to source DB
+
 - Set up runner
 - Scan database
+- 
