@@ -1,4 +1,7 @@
-##Create data repository
+# Document ovcerview
+This document contain step by step instruction on how to connect your DB to the unison platform and start working. Follow it and message us with slack if any questions. [Click here](https://join.slack.com/t/unisoncommunity/shared_invite/zt-2p75t4fhc-Kiksdz2sf19zjYi_JVHzNg) to join unison slack community. 
+# Instruction
+## Create data repository
 - Go to the converter
 - Click on "ADD EXISTING REPOSITORY"
 - Insert name of the repository 
