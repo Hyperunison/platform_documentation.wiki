@@ -5,8 +5,7 @@ This document contain step by step instruction on how to connect your DB to the 
 ## Create data repository
 - Go to the converter section from main menu
 - Click on "ADD EXISTING REPOSITORY" button on the right top corner of the screen
-
-...system will open repository creation screen_
+\n ...system will open repository creation screen
 - Insert name of the repository 
 - Insert 6 symbol unique code 
 - Click create
