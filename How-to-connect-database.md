@@ -5,14 +5,14 @@ This document contain step by step instruction on how to connect your DB to the 
 ## Create data repository
 - Go to the converter section from main menu
 - Click on "ADD EXISTING REPOSITORY" button on the right top corner of the screen
-_...system will open repository creation screen_
+- _...system will open repository creation screen_
 - Insert name of the repository 
 - Insert 6 symbol unique code 
 - Click create
-_...system will open "data repositories" page with the list of repositories. 
+- _...system will open "data repositories" page with the list of repositories. 
 - Click on RUNNERS button
 - Click on "ADD RUNENR"
-_...system will create runner
+- _...system will create runner
 - Click on three dots button and then "copy token" 
 
 ## Download runner
