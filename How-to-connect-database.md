@@ -8,12 +8,12 @@ This document contain step by step instruction on how to connect your DB to the 
 ...system will open repository creation screen.  
 1. Insert name of the repository.  
 1. Insert 6 symbol unique code.  
-1.5 Click create.  
+1. Click create.  
 ...system will open "data repositories" page with the list of repositories. 
-1.6 Click on RUNNERS button
-1.7 Click on "ADD RUNENR"
+1. Click on RUNNERS button
+1. Click on "ADD RUNENR"  
 ...system will create runner at the unison platform
-1.8 Click on three dots button and then "copy token" 
+1. Click on three dots button and then "copy token" 
 
 ## Download runner to working environment
 - Click on "how to install button"
