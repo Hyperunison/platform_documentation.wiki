@@ -1,5 +1,5 @@
 # Document overview
-This document contain step by step instruction on how to connect your DB to the unison platform and start working. Follow it and message us with slack if any questions. [Click here](https://join.slack.com/t/unisoncommunity/shared_invite/zt-2p75t4fhc-Kiksdz2sf19zjYi_JVHzNg) to join unison slack community. 
+This document contain step by step instruction on how to connect your DB to the unison platform and start working. Follow it and message us with slack if any questions. [Click here](https://join.slack.com/t/unisoncommunity/shared_invite/zt-2p75t4fhc-Kiksdz2sf19zjYi_JVHzNg) to join Unison slack community. 
 
 # Instruction
 ## Create data repository
@@ -35,5 +35,18 @@ This document contain step by step instruction on how to connect your DB to the 
 ... should be string like: `agent_token: "05300f8d64ed26d45acf0cb13cb23120"`
 - Find setting **dsn**:  
 ... should be string like: `dsn: postgresql+psycopg2://ukdb:7boGiq93ybdoTY3gofIGdieg@185.175.46.57:5433/allergies` 
+
+You can edit it with IDE or using notepad++ or any text editor. 
+
 ## Scan database
+
+running with IDE:
+
+running with Linux console:
+
+running with windows console: 
+
+## Check results at the platform
+1. Open converter section
+2. Find a 
 
