@@ -48,6 +48,6 @@ running with windows console:
 
 ## Check results at the platform
 1. Open converter section
-2. Find a 
+2. Find a test message
 
 ![image](./test.png)
