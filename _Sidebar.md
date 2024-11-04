@@ -1,12 +1,11 @@
 * Onboarding guide
    * Platform overview
    * Register accounts
-   * [How to connect database](https://github.com/Hyperunison/platform_documentation/wiki/How-to-connect-database)
+   * [How to connect database](./how-to-connect-database/How-to-connect-database.md)
    * Add example biobank
    * Add training biobank
    * Harmonisation process
    * Federation process
-   * How to connect your biobank
    * API & SDK
 * Tutorials
    * [SQL expression examples](https://github.com/Hyperunison/platform_documentation/wiki/Unison-SQL-expressions)

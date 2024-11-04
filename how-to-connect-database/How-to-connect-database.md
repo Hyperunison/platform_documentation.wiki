@@ -50,3 +50,4 @@ running with windows console:
 1. Open converter section
 2. Find a 
 
+![image](Снимок%20экрана%202024-10-16%20в%2013.02.07.png)
