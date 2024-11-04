@@ -50,4 +50,4 @@ running with windows console:
 1. Open converter section
 2. Find a 
 
-![image](./test.png)
+![image](test.png)
