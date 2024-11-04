@@ -36,13 +36,13 @@ This document contain step by step instruction on how to connect your DB to the 
 - Find setting **dsn**:  
 ... should be string like: `dsn: postgresql+psycopg2://ukdb:7boGiq93ybdoTY3gofIGdieg@185.175.46.57:5433/allergies` 
 
-You can edit it with IDE or using notepad++ or any text editor. 
+You can edit it with IDE or using notepad++ or any text `editor`. 
 
 ## Scan database
 
 running with IDE:
-
-running with Linux console:
+docker compose 
+running with linux console:
 
 running with windows console: 
 
