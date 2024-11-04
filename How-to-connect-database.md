@@ -31,7 +31,9 @@ This document contain step by step instruction on how to connect your DB to the 
 - Open extracted folder with IDE
 - Find config-dist.yaml and delete "-dist" part from the name of the file
 - Open file
-- Find agent_token and copy it form the runner at the platform (
-
+- Find setting **agent_token** and copy it form the runner at the platform (point 8 from "create data repository" chapter)  
+... should be string like: `agent_token: "05300f8d64ed26d45acf0cb13cb23120"`
+- Find setting **dsn**:  
+... should be string like: `dsn: postgresql+psycopg2://ukdb:7boGiq93ybdoTY3gofIGdieg@185.175.46.57:5433/allergies` 
 ## Scan database
 
