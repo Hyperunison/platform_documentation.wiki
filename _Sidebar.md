@@ -1,7 +1,7 @@
 * Onboarding guide
    * Platform overview
    * Register accounts
-   * [How to connect database](./how-to-connect-database/How-to-connect-database.md)
+   * [How to connect database](./how-to-connect-database/how-to-connect-database.md)
    * Add example biobank
    * Add training biobank
    * Harmonisation process
